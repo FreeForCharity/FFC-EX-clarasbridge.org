@@ -108,7 +108,7 @@ test.describe('Post-deploy smoke tests', () => {
       const link =
         social.url === '#'
           ? footer.locator(`a[aria-label="${social.ariaLabel}"]`)
-          : footer.locator(`a[href*="${social.url}"]`)
+          : footer.locator(`a[href*="${social.url}"]:not([href$="#manage-this-site"])`)
       await expect(link, `Social link for ${social.ariaLabel}`).toBeVisible()
       await expect(link).toHaveAttribute('aria-label', social.ariaLabel)
     }

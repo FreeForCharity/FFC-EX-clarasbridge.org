@@ -49,7 +49,9 @@ test.describe('Footer Social Links', () => {
     await expect(linkedInLink).toBeVisible()
 
     // Verify GitHub link is present with correct URL
-    const githubLink = page.locator(`footer a[href*="${testConfig.socialLinks.github.url}"]`)
+    const githubLink = page.locator(
+      `footer a[href*="${testConfig.socialLinks.github.url}"]:not([href$="#manage-this-site"])`
+    )
     await expect(githubLink).toBeVisible()
     await expect(githubLink).toHaveAttribute('aria-label', testConfig.socialLinks.github.ariaLabel)
   })
